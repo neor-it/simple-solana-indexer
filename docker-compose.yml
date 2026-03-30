@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: indexer
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d indexer"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  app:
+    build:
+      context: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_MODE: ${APP_MODE:-both}
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/indexer
+      INDEXER_SIGNATURE_FROM: ${INDEXER_SIGNATURE_FROM:-}
+      INDEXER_SIGNATURE_TO: ${INDEXER_SIGNATURE_TO:-}
+      INDEXER_SIGNATURES: ${INDEXER_SIGNATURES:-}
+      INDEXER_SLOT_FROM: ${INDEXER_SLOT_FROM:-}
+      INDEXER_SLOT_TO: ${INDEXER_SLOT_TO:-}
+      NODE_ENV: ${NODE_ENV:-development}
+      PROGRAM_ID: ${PROGRAM_ID:-}
+      SOLANA_IDL_PATH: ${SOLANA_IDL_PATH-/app/idl.json}
+      SOLANA_IDL_ACCOUNT: ${SOLANA_IDL_ACCOUNT:-}
+      SOLANA_RPC_URL: ${SOLANA_RPC_URL:?Set SOLANA_RPC_URL before running docker compose}
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./idl.json:/app/idl.json:ro
+
+volumes:
+  postgres-data:

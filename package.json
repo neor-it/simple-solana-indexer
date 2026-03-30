@@ -1,0 +1,32 @@
+{
+  "name": "simple-solana-indexer",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/main.js",
+    "start:api": "tsx watch src/main.ts api",
+    "start:indexer": "tsx watch src/main.ts indexer",
+    "start:both": "tsx watch src/main.ts both"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.32.1",
+    "@nestjs/common": "^11.1.6",
+    "@nestjs/config": "^4.0.3",
+    "@nestjs/core": "^11.1.6",
+    "@nestjs/platform-express": "^11.1.6",
+    "@solana/web3.js": "^1.98.4",
+    "bs58": "^6.0.0",
+    "kysely": "^0.28.14",
+    "kysely-postgres-js": "^3.0.0",
+    "pino": "^10.3.1",
+    "postgres": "^3.4.8",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.7",
+    "tsx": "^4.21.0",
+    "typescript": "^5.7.3"
+  }
+}
